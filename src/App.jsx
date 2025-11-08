@@ -3,14 +3,14 @@ import "./App.css";
 
 import { Route, Routes } from "react-router";
 import HomePage from "./components/pages/HomePage";
-import TaskListCrud from "./components/pages/TaskListCrud";
-import ViewTaskList from "./components/pages/ViewTaskList";
-
+import TaskListCrud from "./components/pages/taskLists/TaskListCrud";
+import ViewTaskList from "./components/pages/taskLists/ViewTaskList";
 import PageNotFound from "./components/PageNotFound";
 import TaskCrud from "./components/pages/tasks/TaskCrud";
+import tasksData from "../db.json";
 
 function App() {
-  const [taskList, setTaskList] = useState([]);
+  const [taskList, setTaskList] = useState(tasksData.taskLists);
   return (
     <div className="flex  items-center justify-center min-h-screen ">
       <Routes>

@@ -1,6 +1,6 @@
 import { faPenToSquare, faTrash } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import React from "react";
+import React, { Fragment } from "react";
 import { useParams } from "react-router";
 
 export default function TaskDetails({ taskList, setTaskList }) {
@@ -14,8 +14,8 @@ export default function TaskDetails({ taskList, setTaskList }) {
         <li>Due</li>
         <li>Actions</li>
       </ul>
-      {
-        <>
+      {taskList[params.index].tasks.map((task) => (
+        <Fragment key={task.id}>
           <hr />
           <div className="grid grid-cols-5  m-2 gap-2 p-3">
             <span>
@@ -26,9 +26,9 @@ export default function TaskDetails({ taskList, setTaskList }) {
                 className=" bg-black border"
               />
             </span>
-            <span>title</span>
-            <span>high</span>
-            <span>24/10/2002</span>
+            <span>{task.title}</span>
+            <span>{task.priority}</span>
+            <span>{task.dueDate}</span>
             <span className="flex gap-2">
               <FontAwesomeIcon
                 icon={faPenToSquare}
@@ -40,8 +40,8 @@ export default function TaskDetails({ taskList, setTaskList }) {
               />
             </span>
           </div>
-        </>
-      }
+        </Fragment>
+      ))}
     </>
   );
 }

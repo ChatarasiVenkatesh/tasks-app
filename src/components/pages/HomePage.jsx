@@ -3,9 +3,11 @@ import { faEllipsisVertical } from "@fortawesome/free-solid-svg-icons/faEllipsis
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import { useNavigate } from "react-router";
-import TaskListCrud from "./TaskListCrud";
+import TaskListCrud from "./taskLists/TaskListCrud";
+import { Fragment } from "react";
 
 export default function HomePage({ taskList }) {
+  console.log(taskList);
   const navigate = useNavigate();
   return (
     <div className="flex justify-center items-start flex-col gap-4 w-1/3 h-56">
@@ -16,6 +18,7 @@ export default function HomePage({ taskList }) {
       >
         + Create New Task List
       </button>
+
       {taskList.map((listItem, index) => (
         <div
           key={index}
@@ -29,9 +32,14 @@ export default function HomePage({ taskList }) {
             />
             {listItem.title}
           </h2>
-          <p className="text-stc">0 tasks</p>
+          <p className="text-stc">{listItem.count} tasks</p>
 
-          <div className="h-3 bg-stc w-full rounded-md self-center"></div>
+          <div className="h-3 bg-stc w-full rounded-md self-center">
+            <div
+              className="h-3 bg-bbg rounded-md"
+              style={{ width: `${listItem.progress}%` }}
+            ></div>
+          </div>
         </div>
       ))}
     </div>
