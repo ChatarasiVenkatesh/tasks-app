@@ -1,3 +1,20 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+:root {
+  --pbg-color: #ffffff;
+  --sbg-color: #bbbbbb;
+  --bbg-color: orange;
+  --ptc-color: #000000;
+  --stc-color: #555555;
+  --gtc-color: #888888;
+}
+
+.dark {
+  --pbg-color: #0f172a;
+  --sbg-color: #555555;
+  --bbg-color: #3b82f6;
+  --ptc-color: #ffffff;
+  --stc-color: #e2e8f0;
+  --gtc-color: #888888;
+}

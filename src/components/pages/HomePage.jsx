@@ -1,21 +1,39 @@
-import React from "react";
-import Header from "../header/Header";
-import { useNavigate } from "react-router";
+import { faBars } from "@fortawesome/free-solid-svg-icons/faBars";
+import { faEllipsisVertical } from "@fortawesome/free-solid-svg-icons/faEllipsisVertical";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
-export default function HomePage() {
+import { useNavigate } from "react-router";
+import TaskListCrud from "./TaskListCrud";
+
+export default function HomePage({ taskList }) {
   const navigate = useNavigate();
-  function createTaskList() {
-    navigate("/new-task-list");
-  }
   return (
     <div className="flex justify-center items-start flex-col gap-4 w-1/3 h-56">
-      <Header text="My Task Lists" />
+      <h1 className="text-ptc text-xl font-bold">My Home Page</h1>
       <button
-        className="bg-blue-500 rounded-md w-full h-10 text-slate-300"
-        onClick={createTaskList}
+        className="bg-bbg rounded-md w-full min-h-10 text-stc"
+        onClick={() => navigate("/new-task-list")}
       >
         + Create New Task List
       </button>
+      {taskList.map((listItem, index) => (
+        <div
+          key={index}
+          className="flex flex-col gap-4 bg-sbg w-96 m-2  rounded-md p-4 hover:cursor-pointer"
+          onClick={() => navigate(`/task-list/${index}`)}
+        >
+          <h2 className="flex items-center gap-4 text-ptc font-semibold">
+            <FontAwesomeIcon
+              icon={(faEllipsisVertical, faBars)}
+              className="text-stc"
+            />
+            {listItem.title}
+          </h2>
+          <p className="text-stc">0 tasks</p>
+
+          <div className="h-3 bg-stc w-full rounded-md self-center"></div>
+        </div>
+      ))}
     </div>
   );
 }
