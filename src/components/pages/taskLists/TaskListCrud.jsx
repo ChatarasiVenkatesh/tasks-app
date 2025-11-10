@@ -1,24 +1,48 @@
 import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useEffect, useState } from "react";
-import { Link, Navigate, useNavigate, useParams } from "react-router";
+
+import { useNavigate, useParams } from "react-router";
 import { v4 as uuidv4 } from "uuid";
 export default function TaskListCrud({ text, taskList, setTaskList }) {
-  const params = useParams();
-
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
   const Navigate = useNavigate();
-
+  const params = useParams();
+  const index = Number(params.index);
+  console.log(params.index);
+  useEffect(() => {
+    if (index >= 0) {
+      setTitle(taskList[index].title);
+      setDescription(taskList[index].description);
+    } else {
+      setTitle("");
+      setDescription("");
+    }
+  }, [index, taskList]);
   function taskListCrud(formData) {
-    setTaskList((prev) => [
-      ...prev,
-      {
-        id: uuidv4(),
-        title: formData.get("title"),
-        description: formData.get("description"),
-        tasks: [],
-        count: 0,
-      },
-    ]);
+    setTaskList((prev) => {
+      return index >= 0
+        ? prev.map((listItem, i) =>
+            i === index
+              ? {
+                  ...listItem,
+                  title: formData.get("title"),
+                  description: formData.get("description"),
+                }
+              : listItem
+          )
+        : [
+            ...prev,
+            {
+              id: uuidv4(),
+              title: formData.get("title"),
+              description: formData.get("description"),
+              tasks: [],
+              count: 0,
+            },
+          ];
+    });
     Navigate("/");
   }
   return (
@@ -39,6 +63,8 @@ export default function TaskListCrud({ text, taskList, setTaskList }) {
           <input
             type="text"
             name="title"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
             placeholder="Enter task list title "
             className="bg-transparent w-full focus:outline-none"
             required
@@ -50,6 +76,8 @@ export default function TaskListCrud({ text, taskList, setTaskList }) {
           <textarea
             name="description"
             id="description"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
             placeholder="Enter task list description (Optional)"
             className="bg-transparent w-full focus:outline-none"
           ></textarea>
