@@ -1,5 +1,5 @@
 export default function PrioritySelector({ priority, setPriority }) {
-  const priorities = ["High Priority", "Medium Priority", "Low Priority"];
+  const priorities = ["High", "Medium", "Low"];
   return (
     <div className="text-stc flex justify-evenly">
       {priorities.map((item) => (
@@ -10,7 +10,7 @@ export default function PrioritySelector({ priority, setPriority }) {
             priority === item ? "bg-bbg text-stc" : "bg-sbg text-ptc"
           }`}
         >
-          {item}
+          {item} Priority
         </span>
       ))}
     </div>

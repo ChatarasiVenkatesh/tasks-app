@@ -5,6 +5,42 @@ import { useParams } from "react-router";
 
 export default function TaskDetails({ taskList, setTaskList }) {
   const params = useParams();
+  const index = Number(params.index);
+  function statusChange(taskId) {
+    setTaskList((prev) =>
+      prev.map((listItem) =>
+        listItem.id === prev[Number(params.index)].id
+          ? {
+              ...listItem,
+              tasks: listItem.tasks.map((task) =>
+                task.id === taskId
+                  ? {
+                      ...task,
+                      status: task.status === "DONE" ? "OPEN" : "DONE",
+                    }
+                  : task
+              ),
+            }
+          : listItem
+      )
+    );
+  }
+  function deleteTask(id) {
+    setTaskList((prev) =>
+      prev.map((listItem, index) => {
+        if (index != params.index) {
+          return listItem;
+        } else {
+          return {
+            ...listItem,
+            tasks: listItem.tasks.filter((task) => task.id != id),
+          };
+        }
+      })
+    );
+  }
+  function editTask() {}
+
   return (
     <>
       <ul className="grid grid-cols-5 gap-2 p-3">
@@ -14,15 +50,17 @@ export default function TaskDetails({ taskList, setTaskList }) {
         <li>Due</li>
         <li>Actions</li>
       </ul>
-      {taskList[params.index].tasks.map((task) => (
+      {taskList[index].tasks.map((task) => (
         <Fragment key={task.id}>
           <hr />
           <div className="grid grid-cols-5  m-2 gap-2 p-3">
             <span>
               <input
                 type="checkbox"
-                name="completed"
-                id="completed"
+                name="status"
+                id="status"
+                checked={task.status === "DONE"}
+                onChange={() => statusChange(task.id)}
                 className=" bg-black border"
               />
             </span>
@@ -32,11 +70,13 @@ export default function TaskDetails({ taskList, setTaskList }) {
             <span className="flex gap-2">
               <FontAwesomeIcon
                 icon={faPenToSquare}
-                className=" border border-stc text-stc rounded-xl px-4 py-2 "
+                onClick={editTask}
+                className=" hover:cursor-pointer border border-stc text-stc rounded-xl px-4 py-2 "
               />
               <FontAwesomeIcon
                 icon={faTrash}
-                className=" border border-stc text-stc rounded-xl px-4 py-2 "
+                onClick={() => deleteTask(task.id)}
+                className="hover:cursor-pointer border border-stc text-stc rounded-xl px-4 py-2 "
               />
             </span>
           </div>

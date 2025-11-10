@@ -15,7 +15,7 @@ export default function TaskListHeader({ taskList }) {
         <FontAwesomeIcon icon={faArrowLeft} />
       </button>
       <h1 className="text-ptc text-xl font-bold">
-        {taskList.length != 0 && taskList[params.index].title}
+        {taskList.length != 0 && taskList[params.index]?.title}
       </h1>
       <button
         onClick={() => {

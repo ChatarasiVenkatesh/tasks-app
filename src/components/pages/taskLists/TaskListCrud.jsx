@@ -2,7 +2,7 @@ import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useEffect, useState } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router";
-
+import { v4 as uuidv4 } from "uuid";
 export default function TaskListCrud({ text, taskList, setTaskList }) {
   const params = useParams();
 
@@ -12,9 +12,11 @@ export default function TaskListCrud({ text, taskList, setTaskList }) {
     setTaskList((prev) => [
       ...prev,
       {
+        id: uuidv4(),
         title: formData.get("title"),
         description: formData.get("description"),
         tasks: [],
+        count: 0,
       },
     ]);
     Navigate("/");

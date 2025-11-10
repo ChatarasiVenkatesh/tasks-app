@@ -1,22 +1,44 @@
 import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
 import PrioritySelector from "./PrioritySelector";
-
+import { v4 as uuidv4 } from "uuid";
 export default function TaskCrud({ text, taskList, setTaskList }) {
-  const [priority, setPriority] = useState("High Priority");
+  const params = useParams();
+  const [priority, setPriority] = useState("High");
   const navigate = useNavigate();
   function taskCrud(formData) {
-    setTaskList((prev) => [
-      ...prev,
-      {
-        title: formData.get("title"),
-        description: formData.get("description"),
-        date: formData.get("date"),
-        priority,
-      },
-    ]);
+    console.log(taskList);
+    setTaskList((prev) =>
+      prev.map((ListItem, i) =>
+        i == params.index
+          ? {
+              ...ListItem,
+              tasks: [
+                ...ListItem.tasks,
+                {
+                  id: uuidv4(),
+                  title: formData.get("title"),
+                  description: formData.get("description"),
+                  date: formData.get("date"),
+                  priority,
+                  dueDate: "2030-12-01T08:00:00",
+                  status: "OPEN",
+                },
+              ],
+              count: ListItem.tasks.length + 1,
+            }
+          : ListItem
+      )
+    );
+    //   {
+    //     title: formData.get("title"),
+    //     description: formData.get("description"),
+    //     date: formData.get("date"),
+    //     priority,
+    //   },
+    // );
     console.log(taskList);
     navigate(-1);
   }

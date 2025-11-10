@@ -11,10 +11,14 @@ import tasksData from "../db.json";
 
 function App() {
   const [taskList, setTaskList] = useState(tasksData.taskLists);
+
   return (
     <div className="flex  items-center justify-center min-h-screen ">
       <Routes>
-        <Route index element={<HomePage taskList={taskList} />} />
+        <Route
+          index
+          element={<HomePage taskList={taskList} setTaskList={setTaskList} />}
+        />
         <Route
           path="/new-task-list"
           element={
