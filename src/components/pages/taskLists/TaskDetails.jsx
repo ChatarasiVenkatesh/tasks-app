@@ -67,7 +67,7 @@ export default function TaskDetails({ taskList, setTaskList }) {
             </span>
             <span>{task.title}</span>
             <span>{task.priority}</span>
-            <span>{dateFormat(task)}</span>
+            <span>{dateFormat(task, true)}</span>
             <span className="flex gap-2">
               <FontAwesomeIcon
                 icon={faPenToSquare}

@@ -22,7 +22,7 @@ export default function TaskCrud({ text, taskList, setTaskList }) {
         setTaskTitle(task.title || "");
         setTaskDescription(task.description || "");
         setPriority(task.priority || "");
-        if (task.date) setDate(dateFormat(task));
+        if (task.date) setDate(dateFormat(task, false));
         else setDate("");
       }
     }
