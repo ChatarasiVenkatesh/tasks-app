@@ -1,5 +1,6 @@
 import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+
 import { useEffect, useState } from "react";
 
 import { useNavigate, useParams } from "react-router";
@@ -38,8 +39,9 @@ export default function TaskListCrud({ text, taskList, setTaskList }) {
               id: uuidv4(),
               title: formData.get("title"),
               description: formData.get("description"),
-              tasks: [],
+              tasks: [{}],
               count: 0,
+              progress: 0,
             },
           ];
     });

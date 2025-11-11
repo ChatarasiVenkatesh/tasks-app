@@ -9,7 +9,7 @@ export default function TaskListHeader({ taskList }) {
   return (
     <div className="flex items-center w-full justify-between">
       <button
-        onClick={() => navigate(-1)}
+        onClick={() => navigate("/")}
         className=" border border-stc text-stc rounded-xl px-8 py-2"
       >
         <FontAwesomeIcon icon={faArrowLeft} />

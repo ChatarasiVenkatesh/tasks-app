@@ -44,7 +44,7 @@ export default function TaskDetails({ taskList, setTaskList }) {
 
   return (
     <>
-      <ul className="grid grid-cols-5 gap-2 p-3">
+      <ul className="grid grid-cols-5 gap-2 p-3 place-items-center">
         <li>Completed</li>
         <li>Title</li>
         <li>Priority</li>
@@ -54,17 +54,19 @@ export default function TaskDetails({ taskList, setTaskList }) {
       {taskList[index].tasks.map((task) => (
         <Fragment key={task.id}>
           <hr />
-          <div className="grid grid-cols-5  m-2 gap-2 p-3">
-            <span>
-              <input
-                type="checkbox"
-                name="status"
-                id="status"
-                checked={task.status === "DONE"}
-                onChange={() => statusChange(task.id)}
-                className=" bg-black border"
-              />
-            </span>
+          <div className="grid grid-cols-5 m-2 gap-2 p-3 place-items-center">
+            <input
+              type="checkbox"
+              name="status"
+              id="status"
+              checked={task.status === "DONE"}
+              onChange={() => statusChange(task.id)}
+              className=" appearance-none  border-2 border-sbg w-5 h-5 p-2 rounded-md checked:bg-bbg  relative
+    before:content-['✔︎'] before:absolute before:text-white before:text-sm before:inset-0 before:flex before:items-center before:justify-center
+    checked:before:opacity-100 before:opacity-0
+    transition-all duration-200 cursor-pointer"
+            />
+
             <span>{task.title}</span>
             <span>{task.priority}</span>
             <span>{dateFormat(task, true)}</span>
