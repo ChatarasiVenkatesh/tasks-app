@@ -55,6 +55,16 @@ function App() {
             />
           }
         />
+        <Route
+          path="/task-list/:index/edit-task/:taskId"
+          element={
+            <TaskCrud
+              text="Update Task"
+              taskList={taskList}
+              setTaskList={setTaskList}
+            />
+          }
+        />
         <Route path="*" element={<PageNotFound />} />
       </Routes>
     </div>

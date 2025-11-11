@@ -11,7 +11,7 @@
           "id": "75de47ee-2636-4239-a177-eb6255465dcd",
           "title": "Morning Exercise",
           "description": "Go for a 30-minute run.",
-          "dueDate": "2030-12-01T08:00:00",
+          "date": "2030-12-01T08:00:00",
           "priority": "HIGH",
           "status": "DONE"
         },
@@ -19,7 +19,7 @@
           "id": "b3a1478a-f19e-45a9-a177-bb6255465dcd",
           "title": "Read a Book",
           "description": "Read at least 20 pages of a book.",
-          "dueDate": "2030-12-02T20:00:00",
+          "date": "2030-12-02T20:00:00",
           "priority": "LOW",
           "status": "DONE"
         }
@@ -36,7 +36,7 @@
           "id": "9f7e5c22-9a8b-4b2c-a932-65c27654abcc",
           "title": "Prepare Presentation",
           "description": "Create slides for the upcoming meeting.",
-          "dueDate": "2030-12-03T10:00:00",
+          "date": "2030-12-03T10:00:00",
           "priority": "HIGH",
           "status": "OPEN"
         },
@@ -44,7 +44,7 @@
           "id": "6f2c1b2a-85f5-4f9f-b46a-7e5e5f3a8aa7",
           "title": "Fix Bugs",
           "description": "Resolve issues in the project tracker.",
-          "dueDate": "2030-12-04T18:00:00",
+          "date": "2030-12-04T18:00:00",
           "priority": "MEDIUM",
           "status": "OPEN"
         },
@@ -52,7 +52,7 @@
           "id": "1a2b3c4d-55aa-4c33-99ee-77aa99cc33bb",
           "title": "Code Review",
           "description": "Review pull requests before deployment.",
-          "dueDate": "2030-12-05T14:00:00",
+          "date": "2030-12-05T14:00:00",
           "priority": "LOW",
           "status": "DONE"
         }
@@ -70,7 +70,7 @@
           "id": "75de47ee-2636-4239-a177-eb6255465dcd",
           "title": "A New Task",
           "description": "This is a brand new task.",
-          "dueDate": "2030-12-01T00:00:00",
+          "date": "2030-12-01T00:00:00",
           "priority": "HIGH",
           "status": "OPEN"
         },
@@ -78,7 +78,7 @@
           "id": "bb47ee26-2636-4239-a177-eb6255465abc",
           "title": "Write Documentation",
           "description": "Complete project documentation for developers.",
-          "dueDate": "2030-12-10T00:00:00",
+          "date": "2030-12-10T00:00:00",
           "priority": "MEDIUM",
           "status": "OPEN"
         },
@@ -86,7 +86,7 @@
           "id": "cc47ee26-2636-4239-a177-eb6255465xyz",
           "title": "Refactor Code",
           "description": "Clean up unused functions and improve performance.",
-          "dueDate": "2030-12-11T00:00:00",
+          "date": "2030-12-11T00:00:00",
           "priority": "LOW",
           "status": "DONE"
         }

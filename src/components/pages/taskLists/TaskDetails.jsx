@@ -1,10 +1,12 @@
 import { faPenToSquare, faTrash } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React, { Fragment } from "react";
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
+import dateFormat from "../../../date";
 
 export default function TaskDetails({ taskList, setTaskList }) {
   const params = useParams();
+  const navigate = useNavigate();
   const index = Number(params.index);
   function statusChange(taskId) {
     setTaskList((prev) =>
@@ -39,7 +41,6 @@ export default function TaskDetails({ taskList, setTaskList }) {
       })
     );
   }
-  function editTask() {}
 
   return (
     <>
@@ -66,11 +67,13 @@ export default function TaskDetails({ taskList, setTaskList }) {
             </span>
             <span>{task.title}</span>
             <span>{task.priority}</span>
-            <span>{task.dueDate}</span>
+            <span>{dateFormat(task)}</span>
             <span className="flex gap-2">
               <FontAwesomeIcon
                 icon={faPenToSquare}
-                onClick={editTask}
+                onClick={() =>
+                  navigate(`/task-list/${index}/edit-task/${task.id}`)
+                }
                 className=" hover:cursor-pointer border border-stc text-stc rounded-xl px-4 py-2 "
               />
               <FontAwesomeIcon
