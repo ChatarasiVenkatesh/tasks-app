@@ -1,5 +1,6 @@
 import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import axios from "axios";
 
 import { useEffect, useState } from "react";
 
@@ -21,30 +22,36 @@ export default function TaskListCrud({ text, taskList, setTaskList }) {
       setDescription("");
     }
   }, [index, taskList]);
-  function taskListCrud(formData) {
-    setTaskList((prev) => {
-      return index >= 0
-        ? prev.map((listItem, i) =>
-            i === index
-              ? {
-                  ...listItem,
-                  title: formData.get("title"),
-                  description: formData.get("description"),
-                }
-              : listItem
-          )
-        : [
-            ...prev,
-            {
-              id: uuidv4(),
-              title: formData.get("title"),
-              description: formData.get("description"),
-              tasks: [],
-              count: 0,
-              progress: 0,
-            },
-          ];
-    });
+  async function taskListCrud(formData) {
+    await axios
+      .post("/api/task-lists", {
+        title: formData.get("title"),
+        description: formData.get("description"),
+      })
+      .then((response) => console.log(response.data));
+    // setTaskList((prev) => {
+    //   return index >= 0
+    //     ? prev.map((listItem, i) =>
+    //         i === index
+    //           ? {
+    //               ...listItem,
+    //               title: formData.get("title"),
+    //               description: formData.get("description"),
+    //             }
+    //           : listItem
+    //       )
+    //     : [
+    //         ...prev,
+    //         {
+    //           id: uuidv4(),
+    //           title: formData.get("title"),
+    //           description: formData.get("description"),
+    //           tasks: [],
+    //           count: 0,
+    //           progress: 0,
+    //         },
+    //       ];
+    // });
     Navigate(-1);
   }
   return (
