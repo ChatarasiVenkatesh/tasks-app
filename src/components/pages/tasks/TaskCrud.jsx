@@ -30,7 +30,7 @@ export default function TaskCrud({ text, taskList, setTaskList }) {
   function taskCrud(formData) {
     setTaskList((prev) =>
       prev.map((ListItem, i) => {
-        if (i != index) return { ListItem };
+        if (i != index) return ListItem;
         if (id)
           return {
             ...ListItem,
@@ -74,7 +74,7 @@ export default function TaskCrud({ text, taskList, setTaskList }) {
     <div className="flex justify-center items-start flex-col gap-4 w-1/3 h-56 ">
       <div className="flex items-center gap-4">
         <button
-          onClick={() => navigate(-1)}
+          onClick={() => navigate("/")}
           className=" border border-stc text-stc rounded-md px-8 py-2"
         >
           <FontAwesomeIcon icon={faArrowLeft} />

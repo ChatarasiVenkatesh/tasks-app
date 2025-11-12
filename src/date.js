@@ -1,8 +1,13 @@
 export default function dateFormat(task, format) {
-  const date = format
-    ? formatDate(new Date(task.date).toISOString().split("T")[0])
-    : new Date(task.date).toISOString().split("T")[0];
-  return date;
+  // Guard against missing task or date
+  if (!task || !task.date) return "";
+
+  const dateObj = new Date(task.date);
+  if (isNaN(dateObj)) return ""; // invalid date
+
+  const isoDate = dateObj.toISOString().split("T")[0];
+
+  return format ? formatDate(isoDate) : isoDate;
 }
 function formatDate(dateString) {
   if (!dateString) return "";

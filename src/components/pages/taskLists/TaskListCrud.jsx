@@ -39,13 +39,13 @@ export default function TaskListCrud({ text, taskList, setTaskList }) {
               id: uuidv4(),
               title: formData.get("title"),
               description: formData.get("description"),
-              tasks: [{}],
+              tasks: [],
               count: 0,
               progress: 0,
             },
           ];
     });
-    Navigate("/");
+    Navigate(-1);
   }
   return (
     <div className="flex justify-center items-start flex-col gap-4 w-1/3 h-56 ">

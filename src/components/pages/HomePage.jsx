@@ -14,13 +14,11 @@ export default function HomePage({ taskList, setTaskList }) {
       >
         + Create New Task List
       </button>
+      {console.log("home", taskList)}
       {taskList.map((listItem, index) => (
-        <TaskListOverview
-          key={listItem.id}
-          listItem={listItem}
-          index={index}
-          setTaskList={setTaskList}
-        />
+        <div key={listItem.id}>
+          <TaskListOverview listItem={listItem} index={index} />
+        </div>
       ))}
     </div>
   );

@@ -17,7 +17,9 @@ export default function ViewTaskList({ taskList, setTaskList }) {
       <div className="h-3 bg-sbg w-full rounded-md visible">
         <div
           className="h-3 bg-bbg rounded-md"
-          style={{ width: `${progress(taskList[index].tasks)}%` }}
+          style={{
+            width: `${progress(taskList[index].tasks)}%`,
+          }}
         ></div>
       </div>
       <button

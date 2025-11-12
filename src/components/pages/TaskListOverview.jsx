@@ -4,9 +4,10 @@ import { useNavigate } from "react-router";
 import progress from "../../progress";
 export default function TaskListOverview({ listItem, index }) {
   const navigate = useNavigate();
-
+  console.log("listItem from tasklist", listItem);
   return (
     <div
+      key={listItem.id}
       className="flex flex-col gap-4 bg-sbg w-96 m-2  rounded-md p-4 hover:cursor-pointer"
       onClick={() => navigate(`/task-list/${index}`)}
     >
@@ -17,7 +18,8 @@ export default function TaskListOverview({ listItem, index }) {
         />
         {listItem.title}
       </h2>
-      <p className="text-stc">{listItem.tasks.length} tasks</p>
+
+      <p className="text-stc">{listItem.tasks?.length} tasks</p>
 
       <div className="h-3 bg-stc w-full rounded-md self-center">
         <div
