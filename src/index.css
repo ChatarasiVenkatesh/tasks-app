@@ -3,8 +3,8 @@
 @tailwind utilities;
 :root {
   --pbg-color: #ffffff;
-  --sbg-color: #bbbbbb;
-  --bbg-color: orange;
+  --sbg-color: #d3dad9;
+  --bbg-color: #49d292;
   --ptc-color: #000000;
   --stc-color: #555555;
   --gtc-color: #888888;

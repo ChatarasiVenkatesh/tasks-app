@@ -3,71 +3,55 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import PrioritySelector from "./PrioritySelector";
-import { v4 as uuidv4 } from "uuid";
 import dateFormat from "../../../date";
-export default function TaskCrud({ text, taskList, setTaskList }) {
+import axios from "axios";
+export default function TaskCrud({ text }) {
+  const [taskItem, setTaskItem] = useState({});
   const [taskTitle, setTaskTitle] = useState("");
   const [taskDescription, setTaskDescription] = useState("");
-  const [date, setDate] = useState("");
-  const [priority, setPriority] = useState("HIGH");
+  const [dueDate, setDueDate] = useState("");
+  const [priority, setPriority] = useState("MEDIUM");
   const params = useParams();
-  const index = Number(params.index);
-  const id = params.taskId;
+  const listId = params.listId;
+  const taskId = params.taskId;
   const navigate = useNavigate();
-
   useEffect(() => {
-    if (index >= 0 && id) {
-      const task = taskList[index].tasks.find((i) => i.id === id);
-      if (task) {
-        setTaskTitle(task.title || "");
-        setTaskDescription(task.description || "");
-        setPriority(task.priority || "");
-        if (task.date) setDate(dateFormat(task, false));
-        else setDate("");
+    if (taskId) {
+      async function getTask() {
+        const response = await axios.get(
+          `/api/task-lists/${listId}/tasks/${taskId}`
+        );
+        const data = response.data;
+        setTaskItem(data);
+        setTaskTitle(data.title || "");
+        setTaskDescription(data.description || "");
+        setPriority(data.priority || "");
+        setDueDate(dateFormat(data.dueDate));
       }
+      getTask();
     }
   }, []);
-  function taskCrud(formData) {
-    setTaskList((prev) =>
-      prev.map((ListItem, i) => {
-        if (i != index) return ListItem;
-        if (id)
-          return {
-            ...ListItem,
-            tasks: ListItem.tasks.map((task) =>
-              task.id == id
-                ? {
-                    ...task,
-                    title: formData.get("title"),
-                    description: formData.get("description"),
-                    date: formData.get("date"),
-                    priority,
-                  }
-                : task
-            ),
-          };
-        else
-          return {
-            ...ListItem,
-            tasks: [
-              ...ListItem.tasks,
-              {
-                id: uuidv4(),
-                title: formData.get("title"),
-                description: formData.get("description"),
-                date: formData.get("date"),
-                priority,
-
-                status: "OPEN",
-              },
-            ],
-
-            count: ListItem.tasks.length + 1,
-          };
-      })
-    );
-
-    console.log(taskList);
+  async function taskCrud(formData) {
+    if (taskItem.id) {
+      await axios.put(`/api/task-lists/${listId}/tasks/${taskId}`, {
+        ...taskItem,
+        title: formData.get("title"),
+        description: formData.get("description"),
+        dueDate: formData.get("dueDate")
+          ? `${formData.get("dueDate")}T00:00:00`
+          : null,
+        priority,
+      });
+    } else {
+      await axios.post(`/api/task-lists/${listId}/tasks`, {
+        title: formData.get("title"),
+        description: formData.get("description"),
+        dueDate: formData.get("dueDate")
+          ? `${formData.get("dueDate")}T00:00:00`
+          : null,
+        priority,
+      });
+    }
     navigate(-1);
   }
   return (
@@ -112,19 +96,15 @@ export default function TaskCrud({ text, taskList, setTaskList }) {
           <br />
           <input
             type="date"
-            name="date"
-            value={date}
-            onChange={(e) => setDate(e.target.value)}
+            name="dueDate"
+            value={dueDate}
+            onChange={(e) => setDueDate(e.target.value)}
             className="bg-transparent w-full focus:outline-none"
-            required
           />
         </div>
         <PrioritySelector priority={priority} setPriority={setPriority} />
 
-        <button
-          type="submit"
-          className="bg-bbg rounded-md w-2/5 h-10 text-slate-300"
-        >
+        <button type="submit" className="bg-bbg rounded-md w-2/5 h-10 text-ptc">
           {text}
         </button>
       </form>

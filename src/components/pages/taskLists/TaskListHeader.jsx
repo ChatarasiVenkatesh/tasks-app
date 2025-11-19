@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React from "react";
 import { useNavigate, useParams } from "react-router";
 
-export default function TaskListHeader({ taskList }) {
+export default function TaskListHeader({ listItem }) {
   const params = useParams();
   const navigate = useNavigate();
   return (
@@ -14,12 +14,10 @@ export default function TaskListHeader({ taskList }) {
       >
         <FontAwesomeIcon icon={faArrowLeft} />
       </button>
-      <h1 className="text-ptc text-xl font-bold">
-        {taskList.length != 0 && taskList[params.index]?.title}
-      </h1>
+      <h1 className="text-ptc text-xl font-bold">{listItem.title}</h1>
       <button
         onClick={() => {
-          navigate(`/edit-task-list/${params.index}`);
+          navigate(`/edit-task-list/${params.listId}`);
         }}
         className=" border border-stc text-stc rounded-xl px-8 py-2 "
       >

@@ -5,60 +5,49 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 
 import { useNavigate, useParams } from "react-router";
-import { v4 as uuidv4 } from "uuid";
-export default function TaskListCrud({ text, taskList, setTaskList }) {
+export default function TaskListCrud({ text }) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const Navigate = useNavigate();
+  const [listItem, setListItem] = useState("");
+  const navigate = useNavigate();
   const params = useParams();
-  const index = Number(params.index);
-  console.log(params.index);
+  const listId = params.listId;
   useEffect(() => {
-    if (index >= 0) {
-      setTitle(taskList[index].title);
-      setDescription(taskList[index].description);
-    } else {
-      setTitle("");
-      setDescription("");
+    async function getTaskList() {
+      if (listId) {
+        const response = await axios.get(`/api/task-lists/${listId}`);
+        const data = response.data;
+        setListItem(data);
+        setTitle(data.title);
+        setDescription(data.description);
+      }
     }
-  }, [index, taskList]);
+    getTaskList();
+  }, []);
   async function taskListCrud(formData) {
-    await axios
-      .post("/api/task-lists", {
+    if (listItem.id) {
+      await axios.put(`/api/task-lists/${listId}`, {
+        ...listItem,
         title: formData.get("title"),
         description: formData.get("description"),
-      })
-      .then((response) => console.log(response.data));
-    // setTaskList((prev) => {
-    //   return index >= 0
-    //     ? prev.map((listItem, i) =>
-    //         i === index
-    //           ? {
-    //               ...listItem,
-    //               title: formData.get("title"),
-    //               description: formData.get("description"),
-    //             }
-    //           : listItem
-    //       )
-    //     : [
-    //         ...prev,
-    //         {
-    //           id: uuidv4(),
-    //           title: formData.get("title"),
-    //           description: formData.get("description"),
-    //           tasks: [],
-    //           count: 0,
-    //           progress: 0,
-    //         },
-    //       ];
-    // });
-    Navigate(-1);
+      });
+
+      // setTaskList((prev) =>
+      //   prev.map((item) => (item.id == listItem.id ? response.data : item))
+      // );
+    } else {
+      await axios.post("/api/task-lists", {
+        title: formData.get("title"),
+        description: formData.get("description"),
+      });
+    }
+    navigate(-1);
   }
   return (
     <div className="flex justify-center items-start flex-col gap-4 w-1/3 h-56 ">
       <div className="flex items-center gap-4">
         <button
-          onClick={() => Navigate(-1)}
+          onClick={() => navigate(-1)}
           className=" border border-stc text-stc rounded-md px-8 py-2"
         >
           <FontAwesomeIcon icon={faArrowLeft} />
@@ -91,10 +80,7 @@ export default function TaskListCrud({ text, taskList, setTaskList }) {
             className="bg-transparent w-full focus:outline-none"
           ></textarea>
         </div>
-        <button
-          type="submit"
-          className="bg-bbg rounded-md w-2/5 h-10 text-slate-300"
-        >
+        <button type="submit" className="bg-bbg rounded-md w-2/5 h-10 text-ptc">
           {text}
         </button>
       </form>
