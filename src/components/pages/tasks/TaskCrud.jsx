@@ -19,7 +19,7 @@ export default function TaskCrud({ text }) {
     if (taskId) {
       async function getTask() {
         const response = await axios.get(
-          `/api/task-lists/${listId}/tasks/${taskId}`
+          `/api/task-lists/${listId}/tasks/${taskId}`,
         );
         const data = response.data;
         setTaskItem(data);
@@ -38,7 +38,7 @@ export default function TaskCrud({ text }) {
         title: formData.get("title"),
         description: formData.get("description"),
         dueDate: formData.get("dueDate")
-          ? `${formData.get("dueDate")}T00:00:00`
+          ? `${formData.get("dueDate").slice(-10)}T00:00:00`
           : null,
         priority,
       });
@@ -47,7 +47,7 @@ export default function TaskCrud({ text }) {
         title: formData.get("title"),
         description: formData.get("description"),
         dueDate: formData.get("dueDate")
-          ? `${formData.get("dueDate")}T00:00:00`
+          ? `${formData.get("dueDate").slice(-10)}T00:00:00`
           : null,
         priority,
       });
