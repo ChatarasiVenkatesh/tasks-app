@@ -3,8 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React, { Fragment, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import dateFormat from "../../../date";
-import axios from "axios";
-
+import api from "../../../api/axios";
 export default function TaskDetails({ setListItem }) {
   const params = useParams();
   const listId = params.listId;
@@ -13,7 +12,7 @@ export default function TaskDetails({ setListItem }) {
 
   useEffect(() => {
     async function getTasks() {
-      await axios
+      await api
         .get(`/api/task-lists/${params.listId}/tasks`)
         .then((response) => setTasks(response.data));
     }
@@ -21,28 +20,28 @@ export default function TaskDetails({ setListItem }) {
   }, []);
   async function statusChange(task) {
     if (task.id) {
-      const response = await axios.put(
+      const response = await api.put(
         `/api/task-lists/${params.listId}/tasks/${task.id}`,
         {
           ...task,
           status: `${task.status === "CLOSED" ? "OPEN" : "CLOSED"}`,
-        }
+        },
       );
       setTasks((prev) =>
-        prev.map((item) => (item.id == task.id ? response.data : item))
+        prev.map((item) => (item.id == task.id ? response.data : item)),
       );
       setListItem((prev) => {
         return {
           ...prev,
           tasks: prev.tasks.map((item) =>
-            item.id == task.id ? response.data : item
+            item.id == task.id ? response.data : item,
           ),
         };
       });
     }
   }
   async function deleteTask(id) {
-    await axios.delete(`/api/task-lists/${listId}/tasks/${id}`);
+    await api.delete(`/api/task-lists/${listId}/tasks/${id}`);
     navigate(0);
   }
 

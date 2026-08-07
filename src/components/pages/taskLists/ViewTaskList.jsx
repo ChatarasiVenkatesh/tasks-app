@@ -3,7 +3,7 @@ import TaskDetails from "./TaskDetails";
 import TaskListHeader from "./TaskListHeader";
 import progress from "../../../progress";
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../../../api/axios";
 export default function ViewTaskList() {
   const [listItem, setListItem] = useState({});
   const params = useParams();
@@ -11,14 +11,14 @@ export default function ViewTaskList() {
 
   useEffect(() => {
     async function getListItem() {
-      const response = await axios.get(`/api/task-lists/${listId}`);
+      const response = await api.get(`/api/task-lists/${listId}`);
       setListItem(response.data);
     }
     getListItem();
   }, []);
   const navigate = useNavigate();
   async function deleteTaskList() {
-    await axios.delete(`/api/task-lists/${listItem.id}`);
+    await api.delete(`/api/task-lists/${listItem.id}`);
     navigate("/");
   }
   return (

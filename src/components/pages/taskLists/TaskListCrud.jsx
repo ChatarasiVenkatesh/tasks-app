@@ -1,7 +1,6 @@
 import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import axios from "axios";
-
+import api from "../../../api/axios";
 import { useEffect, useState } from "react";
 
 import { useNavigate, useParams } from "react-router";
@@ -15,7 +14,7 @@ export default function TaskListCrud({ text }) {
   useEffect(() => {
     async function getTaskList() {
       if (listId) {
-        const response = await axios.get(`/api/task-lists/${listId}`);
+        const response = await api.get(`/api/task-lists/${listId}`);
         const data = response.data;
         setListItem(data);
         setTitle(data.title);
@@ -26,7 +25,7 @@ export default function TaskListCrud({ text }) {
   }, []);
   async function taskListCrud(formData) {
     if (listItem.id) {
-      await axios.put(`/api/task-lists/${listId}`, {
+      await api.put(`/api/task-lists/${listId}`, {
         ...listItem,
         title: formData.get("title"),
         description: formData.get("description"),
@@ -36,7 +35,7 @@ export default function TaskListCrud({ text }) {
       //   prev.map((item) => (item.id == listItem.id ? response.data : item))
       // );
     } else {
-      await axios.post("/api/task-lists", {
+      await api.post("/api/task-lists", {
         title: formData.get("title"),
         description: formData.get("description"),
       });

@@ -2,14 +2,14 @@ import { useNavigate } from "react-router";
 
 import TaskListOverview from "./TaskListOverview";
 import { Fragment, useEffect } from "react";
-import axios from "axios";
+import api from "../../../api/axios";
 
 export default function HomePage({ taskList, setTaskList }) {
   const navigate = useNavigate();
 
   useEffect(() => {
     async function getTaskList() {
-      const response = await axios.get("/api/task-lists");
+      const response = await api.get("/api/task-lists");
       setTaskList(response.data);
     }
     getTaskList();

@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import PrioritySelector from "./PrioritySelector";
 import dateFormat from "../../../date";
-import axios from "axios";
+import api from "../../../api/axios";
 export default function TaskCrud({ text }) {
   const [taskItem, setTaskItem] = useState({});
   const [taskTitle, setTaskTitle] = useState("");
@@ -18,7 +18,7 @@ export default function TaskCrud({ text }) {
   useEffect(() => {
     if (taskId) {
       async function getTask() {
-        const response = await axios.get(
+        const response = await api.get(
           `/api/task-lists/${listId}/tasks/${taskId}`,
         );
         const data = response.data;
@@ -33,7 +33,7 @@ export default function TaskCrud({ text }) {
   }, []);
   async function taskCrud(formData) {
     if (taskItem.id) {
-      await axios.put(`/api/task-lists/${listId}/tasks/${taskId}`, {
+      await api.put(`/api/task-lists/${listId}/tasks/${taskId}`, {
         ...taskItem,
         title: formData.get("title"),
         description: formData.get("description"),
@@ -43,7 +43,7 @@ export default function TaskCrud({ text }) {
         priority,
       });
     } else {
-      await axios.post(`/api/task-lists/${listId}/tasks`, {
+      await api.post(`/api/task-lists/${listId}/tasks`, {
         title: formData.get("title"),
         description: formData.get("description"),
         dueDate: formData.get("dueDate")
