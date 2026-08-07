@@ -2,7 +2,7 @@ import { faBars, faEllipsisVertical } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useNavigate } from "react-router";
 import progress from "../../progress";
-import api from "../../../api/axios";
+import api from "../../api/axios";
 export default function TaskListOverview({ listItem }) {
   const navigate = useNavigate();
   async function getTaskList() {

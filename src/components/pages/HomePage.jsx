@@ -2,7 +2,7 @@ import { useNavigate } from "react-router";
 
 import TaskListOverview from "./TaskListOverview";
 import { Fragment, useEffect } from "react";
-import api from "../../../api/axios";
+import api from "../../api/axios";
 
 export default function HomePage({ taskList, setTaskList }) {
   const navigate = useNavigate();
